@@ -73,9 +73,17 @@ a{color:inherit}
 .twee>div{min-width:0}
 .keuze{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .keuze button{min-height:44px;padding:6px 4px;background:#ffffff0d;border:1px solid var(--lijn);border-radius:4px;font:600 19px/1.15 var(--kop)}
-#uitleg{margin-top:8px;font-size:14px;color:var(--zacht)}
+.drie{grid-template-columns:repeat(3,1fr)}
+#uitleg,#nivuitleg{margin-top:8px;font-size:14px;color:var(--zacht)}
 #start{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 8px #10202b}
 .totaal{font-size:26px;color:var(--geel)}
+#echt{font-size:14px;line-height:1.4;border-top:1px solid var(--lijn);padding-top:12px}
+#echt a{color:var(--geel);font-weight:600}
+#schuif{display:none;position:absolute;left:246px;bottom:18px;width:46px;height:200px;flex-direction:column;align-items:center;justify-content:space-between;background:#0b1217b3;border:1px solid var(--lijn);border-radius:10px;padding:5px 0;font-size:11px;color:var(--zacht);pointer-events:auto;touch-action:none;cursor:ns-resize}
+.expert #schuif{display:flex}
+#baan-schuif{position:relative;flex:1;width:8px;margin:15px 0;border-radius:4px;background:linear-gradient(var(--oranje),var(--oranje)) top/100% calc(var(--k,0)*100%) no-repeat #ffffff33}
+#baan-schuif i{position:absolute;left:50%;top:calc(var(--k,0)*100%);width:36px;height:24px;margin:-12px 0 0 -18px;border-radius:6px;background:#3f8fd8;border:2px solid #fff}
+@media (max-width:1180px){body:not(.raak) #schuif{left:16px;bottom:340px}}
 #kleppen{display:flex;gap:8px;align-items:center;background:#0b1217e0;border-radius:4px;padding:5px 12px;margin-bottom:8px;width:max-content;font-size:13px}
 #kleppen i{display:block;width:60px;height:8px;background:#ffffff26}
 #kleppen i::before{content:"";display:block;height:100%;width:calc(var(--b,0)*100%);background:var(--oranje)}
@@ -116,6 +124,10 @@ a{color:inherit}
 .raak #knoppen{bottom:var(--onder);left:var(--over);right:auto}
 .raak #kNaam,.raak #kGeluid,.raak #kPauze,.raak #kStop{display:none}
 .raak.links #knoppen{left:auto;right:var(--kant)}
+.raak #schuif{left:var(--over);bottom:var(--onder);width:48px;height:min(172px,calc(100vh - var(--onder) - 350px))}
+.raak.links #schuif{left:auto;right:var(--kant)}
+.raak.expert #knoppen{left:calc(var(--over) + 56px)}
+.raak.links.expert #knoppen{left:auto;right:calc(var(--kant) + 56px)}
 .raak #kaartje{bottom:auto;top:max(84px,calc(env(safe-area-inset-top,0px) + 84px));width:122px}
 .raak #kaart{width:122px;height:122px}
 .raak #veldinfo{width:max-content;font-size:12px;padding:5px 8px}.raak #veldinfo b{font-size:15px}
@@ -124,6 +136,7 @@ a{color:inherit}
   .raak #meters{gap:8px;padding-top:4px}
   .raak .meter output{font-size:17px;min-width:0;width:100%;padding:3px 2px}.raak .meter output small{font-size:11px;margin-left:3px}
   .raak #hud{--vrij:calc(50vw - var(--m)*1.5 - 24px - var(--kant));--stick:min(var(--s),var(--vrij));--blok:min(148px,var(--vrij));--onder:max(14px,env(safe-area-inset-bottom,0px))}
+  .raak #schuif{height:min(172px,calc(100vh - var(--onder) - 124px))}
   .raak.cockpit #meters{padding-inline:12px;border-radius:20px 20px 0 0}
   .raak #bericht{top:max(8px,env(safe-area-inset-top,0px));left:calc(max(16px,env(safe-area-inset-left,0px)) + 274px);right:max(10px,env(safe-area-inset-right,0px));margin-inline:auto;transform:none;max-width:none;width:fit-content;font-size:14px;padding:5px 12px}
   .raak #kaartje{top:max(10px,env(safe-area-inset-top,0px));display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px}
@@ -144,6 +157,7 @@ a{color:inherit}
     <div class="meter"><canvas id="mHoog" width="400" height="400"></canvas><output id="oHoog"></output></div>
     <div class="meter"><canvas id="mVario" width="400" height="400"></canvas><output id="oVario"></output></div>
   </div>
+  <div id="schuif" role="slider" aria-label="Remkleppen, omlaag is open" aria-orientation="vertical"><span>dicht</span><div id="baan-schuif"><i></i></div><span>open</span></div>
   <div id="stick"></div>
   <div id="knoppen">
     <button id="los"></button>
@@ -161,6 +175,7 @@ a{color:inherit}
   <div><h1>Zweefvliegen boven Hoogeveen</h1></div>
   <div><h2>Kies je kist</h2><div id="types"></div></div>
   <div><h2>Soort vlucht</h2><div class="keuze"><button id="spel-punten">Puntenvlucht</button><button id="spel-vrij">Vrij vliegen</button></div><p id="uitleg"></p></div>
+  <div><h2>Moeilijkheid</h2><div class="keuze drie"><button id="niv-1">Beginner</button><button id="niv-2">Medium</button><button id="niv-3">Expert</button></div><p id="nivuitleg"></p></div>
   <div><h2>Sleephoogte</h2><div id="hoogtes"></div></div>
   <div class="twee"><div><h2>Baan</h2><div class="keuze"><button id="baan-27">27</button><button id="baan-9">09</button></div></div><div><h2>Thermiek</h2><div class="keuze"><button id="th-true">Aan</button><button id="th-false">Uit</button></div></div></div>
   <button class="groot" id="start">Slepen maar</button>
@@ -170,6 +185,7 @@ a{color:inherit}
     <kbd>↓</kbd><span>stick naar je toe, neus omhoog</span>
     <kbd>↑</kbd><span>stick van je af, neus omlaag</span>
     <kbd>muis</kbd><span>slepen om rond te kijken, wieltje om in te zoomen</span>
+    <kbd>E Q</kbd><span>remkleppen verder open of dicht (expert)</span>
     <kbd>C T N M P</kbd><span>cockpit, sneller, namen, geluid, pauze</span>
   </div>
   <p class="vinger">Stuur met de joystick: opzij is rollen, naar beneden trekken is neus omhoog. Veeg over het beeld om rond te kijken.</p>
@@ -179,6 +195,7 @@ a{color:inherit}
 
 <div id="einde" role="dialog" aria-labelledby="eTitel" hidden>
   <h1 id="eTitel"></h1><p id="eTekst"></p><dl id="eLijst"></dl>
+  <p id="echt">Wil je dit nou eens in het echt meemaken? Kijk op <a href="https://www.vliegclubhoogeveen.nl" target="_blank" rel="noopener">www.vliegclubhoogeveen.nl</a> om mee te gaan als passagier of het zelf eens te proberen onder begeleiding van een instructeur.</p>
   <div class="rij"><button class="groot" id="eOpnieuw">Nog een start</button><button class="stil" id="eMenu">Andere kist</button></div>
 </div>
 <div id="inst" role="dialog" aria-labelledby="iTitel" hidden>
@@ -341,7 +358,7 @@ function schilder(K, half, px, bomen) {
     c.fillStyle = "#f4f4ea";
     for (let x = -595; x <= 595; x += 85) { for (const y of [-13, 12]) c.fillRect(x - 3, y, 6, 1.3); for (const y of [-STROOK - 16, -STROOK + 15]) c.fillRect(x - 1.5, y, 3, 1); }
     for (const x of [-595, 593]) c.fillRect(x, -12, 2, 24);
-    for (const k of [-1, 1]) for (const y of [0, -STROOK]) { c.fillRect(k * 400 - 1, y - 5, 2, 10); c.fillRect(Math.min(k * 400, k * 409), y - 1, 9, 2); }
+    for (const k of [-1, 1]) for (const y of [0, -STROOK]) { c.fillRect(k * 300 - 1, y - 5, 2, 10); c.fillRect(Math.min(k * 300, k * 309), y - 1, 9, 2); }
     c.textAlign = "center"; c.textBaseline = "middle"; c.font = "bold 13px Bahnschrift,Arial";
     c.save(); c.translate(565, 0); c.rotate(-Math.PI / 2); c.fillText("27", 0, 0); c.restore();
     c.save(); c.translate(-505, 0); c.rotate(Math.PI / 2); c.fillText("09", 0, 0); c.restore();
@@ -480,7 +497,7 @@ const TOESTELLEN = [
 ];
 for (const t of TOESTELLEN) {
   t.V1 = t.v1 / 3.6; t.Vs = t.vs / 3.6; t.A = 1 / (2 * t.glij * t.V1 ** 2); t.B = t.V1 ** 2 / (2 * t.glij);   // polaire uit het beste glijpunt
-  t.K = 6.74 / t.V1 ** 2; t.kb = .13 / 676; t.Vland = Math.max(1.42 * t.Vs, 25);
+  t.K = 6.74 / t.V1 ** 2; t.kb = .155 / 676; t.Vland = Math.max(1.42 * t.Vs, 25);
 }
 const A0 = 6.5 * RAD, WIEL = .62;
 
@@ -559,7 +576,7 @@ function bouwDimona() {
 }
 
 // ---------- Vlucht ----------
-const S = { fase: "menu", type: 0, sleepFt: 1700, tijd: 1, pauze: false, baan: 27, spel: "punten", thermiek: true };
+const S = { fase: "menu", type: 0, sleepFt: 1700, tijd: 1, pauze: false, baan: 27, spel: "punten", thermiek: true, niveau: 1, klep: 0 };       // niveau: 1 beginner, 2 medium, 3 expert; klep: stand van de schuif bij expert
 let P, D;                                                             // P = zwever, D = Dimona
 const invoer = { p: 0, r: 0 };
 const vooruit = (psi, th) => [Math.sin(psi) * Math.cos(th), Math.sin(th), -Math.cos(psi) * Math.cos(th)];
@@ -568,9 +585,9 @@ const LIJN = 48;
 
 function zetKlaar() {
   const T = TOESTELLEN[S.type], k = S.baan === 27 ? 1 : -1, koers = k > 0 ? KOERS27 : KOERS09, [x, z] = veldXZ(k * 548, STROOK), [dx, dz] = veldXZ(k * (548 - LIJN), STROOK);
-  P = { T, x, z, h: 0, V: 0, gam: 0, th: 0, thc: 0, phi: -.02, psi: koers, nz: 1, Vtrim: T.V1, b: 0, vario: 0, vE: 0, ox: 0, oy: 0, t: 0, afst: 0, maxFt: 0, hulp: false, grond: true, overtrek: false, prolt: 0, gerond: new Set(), punten: 0, top: 0 };
+  P = { T, x, z, h: 0, V: 0, gam: 0, th: 0, thc: 0, phi: -.02, psi: koers, nz: 1, Vtrim: T.V1, b: 0, vario: 0, vE: 0, ox: 0, oy: 0, t: 0, afst: 0, maxFt: 0, hulp: false, grond: true, overtrek: false, prolt: 0, gerond: new Set(), punten: 0, top: 0, poort: 0, beginH: 200 };
   D = { x: dx, z: dz, h: 0, V: 0, psi: koers, phi: 0, th: 0, wp: 0, spoor: [[x, z]], t: 0, zicht: true, s: 0 };
-  S.t = 0; S.los = 0; S.gewaarschuwd = 0; S.tijd = 1; maakThermiek();
+  S.t = 0; S.los = 0; S.gewaarschuwd = 0; S.tijd = 1; S.klep = 0; maakThermiek();
 }
 // Sleeproute: na de start op 27 een stukje naar het noorden, dan een grote boog naar het zuiden, los ten zuidwesten
 // van de baan. Is de hoogte dan nog niet bereikt, dan blijft de sleep daar rondjes draaien (vanaf punt LUS).
@@ -627,6 +644,7 @@ function ontkoppel() {
 const slepenWeerstand = (T, V, n, b, h) => T.A * V * V + T.B * n * n / (V * V) * (h < 10 ? .65 : 1) + T.kb * V * V * b + (V > T.vne / 3.6 ? (V * 3.6 - T.vne) * .01 : 0);
 
 function landingshulp() {                                             // kiest de baanrichting die voor je ligt
+  if (P.h > 200) return null;                                         // pas onder circuithoogte
   const [s, t] = veldST(P.x, P.z);
   for (const [r, k] of [[-1, KOERS27], [1, KOERS09]]) {
     const e = hoekVerschil(k - P.psi); if (Math.abs(e) > 55 * RAD) continue;
@@ -650,11 +668,12 @@ function stapVrij(dt) {
   }
   if (invoer.r) P.stuurde = false;
   P.prolt = meng(P.prolt, pD, Math.min(1, dt * 5)); P.phi = klem(P.phi + P.prolt * dt, -62 * RAD, 62 * RAD);
-  // remkleppen automatisch
+  // remkleppen: bij expert met de schuif, anders vanzelf en alleen onder 200 m, recht voor de baan
   const n0 = 1 / Math.cos(P.phi), schoon = slepenWeerstand(T, P.V, n0, 0, 50); let bD = 0;
-  if (hulp) { const vol = T.kb * P.V * P.V; bD = hulp.d > 40 ? klem(((P.h - 2) / (hulp.d + 30) - schoon) / vol * 1.15, 0, 1) : P.h > 9 ? 1 : .55; if (hulp.d > 40 && P.b < .02 && bD < .12) bD = 0; }
-  else if (P.h < 22 && P.vh < 0) bD = .45;
-  P.b += klem(bD - P.b, -.6 * dt, .6 * dt);
+  const recht = hulp && Math.abs(hulp.dw) < 70 && Math.abs(hulp.e) < 25 * RAD;
+  if (S.niveau === 3) bD = S.klep;
+  else if (recht) { const vol = T.kb * P.V * P.V; bD = hulp.d > 40 ? klem(((P.h - 2) / (hulp.d + 30) - schoon) / vol * 1.15, 0, 1) : P.h > 9 ? 1 : .55; if (hulp.d > 40 && P.b < .02 && bD < .12) bD = 0; }
+  const vk = (S.niveau === 3 ? 1.6 : .6) * dt; P.b += klem(bD - P.b, -vk, vk);
   // stand van de neus: stick, of vasthouden van de snelheid
   const V = P.V, aBij = n => n / (T.K * V * V) - A0;
   const Vw = hulp && P.h < 200 ? meng(T.Vland, P.Vtrim, klem((P.h - 90) / 110, 0, 1)) : P.Vtrim;
@@ -689,7 +708,7 @@ function stapVrij(dt) {
   }
 }
 function stapRol(dt) {
-  P.V = Math.max(0, P.V - (1.5 + P.b * 1.3) * dt); P.b = meng(P.b, 1, dt); P.gam = P.vh = 0; P.th += (0 - P.th) * dt * 3; P.thc = P.th; P.vario += -P.vario * dt * 2; P.nz = 1; P.h = 0;
+  P.V = Math.max(0, P.V - (1.5 + P.b * 1.3) * dt); P.b = meng(P.b, S.niveau === 3 ? S.klep : 1, Math.min(1, dt * (S.niveau === 3 ? 6 : 1))); P.gam = P.vh = 0; P.th += (0 - P.th) * dt * 3; P.thc = P.th; P.vario += -P.vario * dt * 2; P.nz = 1; P.h = 0;
   P.phi += ((P.V < 4 ? -.075 : 0) - P.phi) * dt * 2; P.psi += invoer.r * .12 * dt * klem(P.V / 10, 0, 1);
   P.x += Math.sin(P.psi) * P.V * dt; P.z -= Math.cos(P.psi) * P.V * dt; P.y = terrein(P.x, P.z);
   const m = maskBij(P.x, P.z); if (!opVeld(P.x, P.z) && P.V > 3 && (m[0] > 150 || m[2] > 150)) return einde("hindernis");
@@ -698,7 +717,7 @@ function stapRol(dt) {
 function stap(dt) {
   P.t += dt;
   if (S.fase === "sleep") stapSleep(dt);
-  else if (S.fase === "vrij") { stapVrij(dt); speelStap(); stapDimona(dt, false); if (D.t - S.los > 110) D.zicht = false; }
+  else if (S.fase === "vrij") { stapVrij(dt); speelStap(); circuitStap(); stapDimona(dt, false); if (D.t - S.los > 110) D.zicht = false; }
   else if (S.fase === "rol") stapRol(dt);
   P.maxFt = Math.max(P.maxFt, P.h / FT);
 }
@@ -729,7 +748,7 @@ const TIJD = 20 * 60, STRAAL = 400;
 const KEER = [["De Zwaluw", ...MOLEN], ["De Arend", -1406, 1873], ["Fluitenberg", -4378, -639], ["Stuifzand", -1111, -1938], ["Tiendeveen", 1747, -1799], ["Noordscheschut", 1157, 1107], ["Hollandscheveld", 1108, 2727],
   ["Pesse", -4508, -4632], ["VAM-berg", ...VAM], ["Echten", -7956, 2197], ["Elim", 4277, 5391], ["Zuidwolde", -5771, 6213]]
   .map(([n, x, z]) => ({ n, x, z, p: Math.round(Math.hypot(x, z) / 1000 * 3) * 10 + 40 }));
-const LANDT = 400;                                                    // plek van de landings-T, meters vanaf het midden
+const LANDT = 300;                                                    // plek van de landings-T, meters vanaf het midden
 const resttijd = () => TIJD - (P.t - P.tLos);
 function speelStap() {
   if (S.spel !== "punten" || S.fase !== "vrij") return;
@@ -748,6 +767,7 @@ function eindstand(soort) {                                           // regels 
   return r;
 }
 let records = {}; try { records = JSON.parse(localStorage.getItem("zweef-record")) || {}; } catch { }
+const recordNaam = n => n + (S.niveau === 2 ? "" : S.niveau === 1 ? " beginner" : " expert");  // per niveau een eigen record
 function bewaarRecord(naam, score) { const oud = records[naam] || 0; if (score <= oud) return false; records[naam] = score; try { localStorage.setItem("zweef-record", JSON.stringify(records)); } catch { } return true; }
 
 // ---------- Vormen: wolken, vogels, bakens ----------
@@ -772,6 +792,43 @@ function tekenSpel(model, E) {
     if (d < 2500) for (let q = 0; q < 3; q++) { const t = S.t * .32 + q * 2.1 + b.k, r = 48 + q * 9; model(M.vogel, matrix(assen(t + Math.PI, 0, .45), [b.x + Math.cos(t) * r, klem(P.h + 12 + q * 7, 130, BASIS - 80), b.z + Math.sin(t) * r]), 0, 0); }
   });
   if (S.spel === "punten" && S.fase !== "menu" && S.fase !== "einde" && !P.voorbij) for (const k of KEER) if (!P.gerond.has(k.n)) model(M.baken, matrix(assen(S.t * .8, 0, 0), [k.x, 290 + (k.n === "VAM-berg" ? 50 : 0), k.z]), 0, 0);
+}
+
+// ---------- Landingscircuit met poorten (beginner) ----------
+// Volgens het kaartje van de club: begin op 200 m hoogte ter hoogte van het baaneinde, 500 m ten zuiden van de baan. Daarna rugwind,
+// dwarswind en eindbeen op de zweefvliegstrook. Kisten die beter glijden krijgen een langer eindbeen. s langs de baan (voor 27; voor 09 gespiegeld), t noord, deel van de beginhoogte, richting.
+const POORTEN = [[-550, -500, 1, "r"], [100, -500, .9, "r"], [700, -500, .82, "r"], [1300, -500, .74, "r"], [1550, -270, .64, "d"], [1250, STROOK, .5, "e"], [850, STROOK, .27, "e"]];
+const CIRCUIT = 200;
+function poort(i) {
+  const [s0, t, f, r] = POORTEN[i], s = s0 + (i > 2 ? (P.T.glij - 34) * 16 : 0), k = S.baan === 27 ? 1 : -1, [x, z] = veldXZ(k * s, t), heen = k > 0 ? KOERS27 : KOERS09;
+  return { x, z, h: f * P.beginH, psi: r === "e" ? heen : r === "r" ? heen + Math.PI : KOERS09 - Math.PI / 2 };
+}
+// De poorten horen erbij zodra je naar het circuit moet: altijd bij vrij vliegen, en bij een puntenvlucht als je laag bent of de tijd om is.
+const circuitAan = () => S.niveau === 1 && S.fase === "vrij" && P.poort < POORTEN.length && (P.poort > 0 || S.spel !== "punten" || P.voorbij || P.h < 340 || thuiskomst().over < 200);
+function circuitStap() {
+  if (!circuitAan()) return;
+  if (P.poort === 0 && P.h < 125) { P.poort = POORTEN.length; meld("Je bent te laag voor het hele circuit. Vlieg recht naar de baan.", 6); return; }
+  if (P.poort < 5 && P.hulp && P.hulp.d < 900) P.poort = 5;
+  const g = poort(P.poort), dx = P.x - g.x, dz = P.z - g.z, langs = dx * Math.sin(g.psi) - dz * Math.cos(g.psi), naast = Math.abs(dx * Math.cos(g.psi) + dz * Math.sin(g.psi)), goed = Math.cos(P.psi - g.psi) > .2;
+  if (P.poort === 0 && P.h > CIRCUIT + 65) { if (Math.hypot(dx, dz) < 450 && performance.now() > berichtTot) meld("Je bent nog te hoog. Draai hier rondjes tot 650 ft.", 3); return; }
+  if (!goed || !(langs > -25 && langs < 260 && naast < (P.poort > 4 ? 130 : 210))) return;
+  if (P.poort === 0) P.beginH = klem(P.h, 150, 260);
+  const v = P.h - (P.poort ? g.h : CIRCUIT); P.poort++; tik(1100, .18, .15);
+  meld(["Goed zo, je zit op het circuit. Volg de poorten.", "", "", "Draai nu in naar de volgende poort.", "Draai in voor de baan.", "Je zit voor de baan. De remkleppen gaan vanzelf.", ""][P.poort - 1] || (v > 45 ? "Je zit wat hoog, dat is niet erg." : v < -40 ? "Je zit wat laag. Snijd de bocht iets af." : `Poort ${P.poort} van ${POORTEN.length}`), 3);
+}
+function bouwPoorten() {
+  const ring = k => { const b = new Bouw(), r = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * 6.2832; r.push(Array.from({ length: 8 }, (_, j) => { const q = j / 8 * 6.2832, R = 58 + 4 * Math.cos(q); return [R * Math.cos(a), R * Math.sin(a), 4 * Math.sin(q)]; })); } b.net(r, k, true); return modelVao(b.v); };
+  M.poortNu = ring([1, .8, .12]); M.poortLater = ring([.95, .97, 1]);
+}
+function tekenPoorten(model) {
+  if (!circuitAan()) return;
+  for (let i = POORTEN.length - 1; i >= P.poort; i--) { const g = poort(i); model(i === P.poort ? M.poortNu : M.poortLater, matrix(assen(g.psi, 0, 0), [g.x, Math.max(g.h, 62) + WIEL, g.z]), 0, 0); }
+}
+// Pijl bovenin beeld naar de volgende poort
+function tekenPijl(c, W, H) {
+  if (!circuitAan()) return null; const g = poort(P.poort), d = Math.hypot(g.x - P.x, g.z - P.z), e = hoekVerschil(Math.atan2(g.x - P.x, -(g.z - P.z)) - P.psi), laag = H < 500, y = laag ? 74 : W < 820 ? 124 : 104, x = laag ? W * .62 : W < 820 ? W * .68 : W / 2, s = laag ? .62 : .85;
+  c.save(); c.globalAlpha = 1; c.translate(x, y); c.save(); c.rotate(e); c.scale(s, s); c.fillStyle = "#ffd24a"; c.strokeStyle = "#0b1217"; c.lineWidth = 4; c.lineJoin = "round"; c.beginPath(); c.moveTo(0, -26); c.lineTo(20, 4); c.lineTo(8, 4); c.lineTo(8, 24); c.lineTo(-8, 24); c.lineTo(-8, 4); c.lineTo(-20, 4); c.closePath(); c.stroke(); c.fill(); c.restore();
+  const t = `Poort ${P.poort + 1}, ${d < 950 ? Math.round(d / 50) * 50 + " m" : komma(d / 1000, 1) + " km"}`; c.font = `600 14px ${LET}`; c.textAlign = "left"; c.textBaseline = "middle"; const b = c.measureText(t).width; c.fillStyle = "#0b1217c8"; c.fillRect(24, -12, b + 14, 24); c.fillStyle = "#fff"; c.fillText(t, 31, 1); c.restore(); return [x - 30, y - 30, x + b + 46, y + 30];
 }
 
 // ---------- WebGL ----------
@@ -906,7 +963,7 @@ function laadScene(K, bomen) {
     const cv = document.createElement("canvas"); cv.width = cv.height = 512; const c = cv.getContext("2d"); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000";
     c.font = "bold 235px Bahnschrift,Arial Narrow,Arial"; c.fillText(T.let, 256, 128, 500); c.font = "bold 150px Bahnschrift,Arial Narrow,Arial"; c.fillText(T.reg, 256, 390, 490); T.tex = textuur(cv, 3);
   }
-  bouwSpelvormen();
+  bouwSpelvormen(); bouwPoorten();
   const d = bouwDimona(); M.dimona = modelVao(d.romp); M.prop = modelVao(d.prop);
   M.lijn = { vao: gl.createVertexArray(), b: gl.createBuffer() }; gl.bindVertexArray(M.lijn.vao); gl.bindBuffer(gl.ARRAY_BUFFER, M.lijn.b); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
 }
@@ -955,7 +1012,7 @@ function teken(menu) {
   zwever();
   const dz = S.fase !== "menu" && D.zicht || S.fase === "menu"; let dm;
   if (dz) { const a = assen(D.psi, D.th, D.phi); dm = matrix(a, [D.x, D.h + 1.32, D.z]); model(M.dimona, dm); model(M.prop, maal(matrix(a, plaats(dm, [0, -.17, -DIMONA.lang * .34 - .02])), matrix(assen(0, 0, S.t * 41), [0, 0, 0]))); }
-  model(M.decor, EEN, 0, 0); tekenSpel(model, E);
+  model(M.decor, EEN, 0, 0); tekenSpel(model, E); tekenPoorten(model);
   for (const [x, y, z] of M.wieken) if (Math.hypot(x - E[0], z - E[2]) < 22000) model(M.rotor, matrix(assen(.8, 0, S.t * 1.3 + x), [x, y, z]), 0, 0);
   model(M.zwaluw, matrix(assen(.75, 0, S.t * .9), [MOLEN[0], 22.6, MOLEN[1]]), 0, 0);
   // vlakken van het zichtveld voor het overslaan van vakken
@@ -1011,7 +1068,7 @@ function hud() {
     let i = `Vliegveld <b>${komma(d / 1000, 1)} km</b>`; if (S.fase === "vrij") i += `<br>${P.hulp ? '<span style="color:var(--groen)">Op eindnadering</span>' : over > 0 ? `<span style="color:${over > 150 ? "var(--groen)" : "var(--geel)"}">Aankomst op ${Math.round(over / FT / 50) * 50} ft</span>` : '<span style="color:var(--rood)">Veld niet haalbaar</span>'}`;
     if (S.spel === "punten" && S.fase === "vrij") { const r = Math.max(0, resttijd()); i += `<br><b>${P.punten}</b> punten, ${Math.floor(r / 60)}:${String(Math.floor(r % 60)).padStart(2, "0")}`; }
     $("veldinfo").innerHTML = i;
-    $("kleppen").hidden = !(P.b > .02 && S.fase !== "sleep"); $("kleppen").style.setProperty("--b", P.b.toFixed(2));
+    $("kleppen").hidden = !(P.b > .02 && S.fase !== "sleep" && S.niveau !== 3); $("kleppen").style.setProperty("--b", P.b.toFixed(2));
     $("los").hidden = S.fase !== "sleep"; $("kTijd").dataset.x = S.tijd > 1 ? `×${S.tijd}` : "";
   }
   kaartje();
@@ -1027,6 +1084,10 @@ function kaartje() {
   const stip = (x, z, r, rand, teken) => { let a = (x - P.x) * s, b = (z - P.z) * s; const l = Math.hypot(a, b), m = n / 2 - 14; if (l > m) { if (!rand) return; a *= m / l; b *= m / l; r *= .7; } teken(a, b, r); };
   if (S.thermiek) for (const q of bellen) stip(q.x, q.z, 9, false, (a, b, r) => { c.fillStyle = "#ffffffe0"; c.beginPath(); c.arc(a - r, b, r * .8, 0, 7); c.arc(a, b - r * .5, r, 0, 7); c.arc(a + r, b, r * .8, 0, 7); c.fill(); });
   if (S.spel === "punten" && !P.voorbij) for (const q of KEER) if (!P.gerond.has(q.n)) stip(q.x, q.z, 13, true, (a, b, r) => { c.fillStyle = "#ff8a2b"; c.strokeStyle = "#0b1217"; c.lineWidth = 3; c.beginPath(); c.moveTo(a, b - r); c.lineTo(a + r, b); c.lineTo(a, b + r); c.lineTo(a - r, b); c.closePath(); c.fill(); c.stroke(); });
+  if (circuitAan()) {
+    const g = POORTEN.map((_, i) => poort(i)).map(q => [(q.x - P.x) * s, (q.z - P.z) * s]); c.strokeStyle = "#ffd24a"; c.lineWidth = 4; c.lineJoin = "round"; c.beginPath(); g.slice(Math.max(0, P.poort - 1)).forEach((q, i) => c[i ? "lineTo" : "moveTo"](...q)); c.stroke();
+    c.fillStyle = "#ffd24a"; c.strokeStyle = "#0b1217"; c.lineWidth = 3; c.beginPath(); c.arc(...g[P.poort], 10, 0, 7); c.fill(); c.stroke();
+  }
   const d = Math.hypot(P.x, P.z) * s; if (d > n / 2 - 24) { const a = Math.atan2(-P.x, P.z); c.save(); c.rotate(a); c.fillStyle = "#fff"; c.strokeStyle = "#0b1217"; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -204); c.lineTo(-15, -174); c.lineTo(15, -174); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   c.rotate(P.psi); c.strokeStyle = "#0b1217"; for (const [w, k] of [[11, "#0b1217"], [5.5, "#fff"]]) { c.lineWidth = w; c.strokeStyle = k; c.beginPath(); c.moveTo(0, -17); c.lineTo(0, 20); c.moveTo(-24, -3); c.lineTo(24, -3); c.moveTo(-8, 18); c.lineTo(8, 18); c.stroke(); }
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.font = `600 26px ${LET}`; c.textAlign = "center"; c.lineWidth = 5; c.strokeStyle = "#0b1217"; c.strokeText("N", n / 2, 30); c.fillText("N", n / 2, 30);
@@ -1046,11 +1107,12 @@ function namen() {
   if (cam.cockpit && S.fase !== "menu") {                             // piefje op de kap
     const x = W / 2, y = H * .27; c.strokeStyle = "#e23b2e"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y + 34); c.quadraticCurveTo(x, y + 16, x + klem(P.prolt * 26, -16, 16), y); c.stroke();
   }
+  const pijl = S.fase === "vrij" ? tekenPijl(c, W, H) : null;
   if (!toonNamen || S.fase === "menu" || P.h < 25) return;
-  const v = cam.VP, vak = []; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  const v = cam.VP, vak = pijl ? [pijl] : []; c.textAlign = "center"; c.textBaseline = "alphabetic";
   const onder = H - $("meters").offsetHeight - 14;
   const punten = S.spel === "punten" && S.fase !== "einde" && !P.voorbij ? KEER.filter(k => !P.gerond.has(k.n)).map(k => ({ n: `${k.n} +${k.p}`, x: k.x, y: 350, z: k.z, ver: 9000, g: 3, keer: 1 })) : [], bezet = new Set(punten.map(k => k.n.split(" +")[0]));
-  for (const b of bordjes.filter(b => !bezet.has(b.n)).concat(punten).map(b => ({ ...b, d: Math.hypot(b.x - cam.plek[0], b.z - cam.plek[2]) })).filter(b => b.d < b.ver && !(b.g === 4 && b.d < 900)).sort((a, b) => b.g - a.g || a.d - b.d)) {
+  for (const b of bordjes.filter(b => !bezet.has(b.n)).concat(punten).map(b => ({ ...b, d: Math.hypot(b.x - cam.plek[0], b.z - cam.plek[2]) })).filter(b => b.d < b.ver && !(b.g === 4 && (b.d < 900 || P.hulp))).sort((a, b) => b.g - a.g || a.d - b.d)) {
     const w = v[3] * b.x + v[7] * b.y + v[11] * b.z + v[15]; if (w < 50) continue;
     const x = ((v[0] * b.x + v[4] * b.y + v[8] * b.z + v[12]) / w * .5 + .5) * W, y = (.5 - (v[1] * b.x + v[5] * b.y + v[9] * b.z + v[13]) / w * .5) * H;
     const px = b.keer ? 14 : b.g > 2 ? 18 : b.g > 1 ? 15 : 13; c.font = `600 ${px}px ${LET}`; const br = c.measureText(b.n).width + 12, r = [x - br / 2, y - 34 - px, x + br / 2, y - 22];
@@ -1099,10 +1161,10 @@ function begeleid() {
     const { d, over } = thuiskomst();
     if (over > 220) S.gewaarschuwd = 0;
     const [bel, bd] = S.thermiek ? dichtsteBel() : [];
-    if (P.hulp && P.h < 220) meld(P.h < 12 ? "Afvangen" : P.b > .02 ? "Op eindnadering. De remkleppen werken automatisch." : "Op eindnadering. Houd de baan voor je.", 1);
-    else if (S.gewaarschuwd < 1 && over < 120 && d > 1500) { S.gewaarschuwd = 1; meld("Vlieg nu terug naar het veld.", 6); }
+    if (P.hulp && P.h < 220) meld(P.h < 12 ? "Afvangen" : P.b > .02 ? (S.niveau === 3 ? "Op eindnadering." : "Op eindnadering. De remkleppen werken automatisch.") : (S.niveau === 3 ? "Op eindnadering. Doseer nu zelf de remkleppen." : "Op eindnadering. Houd de baan voor je."), 1);
+    else if (S.gewaarschuwd < 1 && over < 120 && d > 1500 && !P.poort) { S.gewaarschuwd = 1; meld(S.niveau === 1 ? "Vlieg nu terug. Volg de gele pijl naar de eerste poort." : "Vlieg nu terug naar het veld.", 6); }
     else if (S.gewaarschuwd < 2 && over < 0 && d > 1500) { S.gewaarschuwd = 2; meld("Het veld wordt lastig. Zoek een groot, vlak weiland.", 6); }
-    else if (P.h < 200 && d < 2500 && S.gewaarschuwd < 3) { S.gewaarschuwd = 3; meld(`Tijd voor het circuit. Draai in voor baan ${S.baan === 9 ? "09" : 27}, op de dikke stippellijn op de kaart.`, 7); }
+    else if (S.niveau > 1 && P.h < 200 && d < 2500 && S.gewaarschuwd < 3) { S.gewaarschuwd = 3; meld(`Tijd voor het circuit. Draai in voor baan ${S.baan === 9 ? "09" : 27}, op de dikke stippellijn op de kaart.`, 7); }
     else if (bel && bd < bel.R * .8 && P.lucht > 1 && !S.tipThermiek) { S.tipThermiek = 1; meld("Thermiek! Blijf hier rondjes draaien om te stijgen.", 6); }
     else if (bel && P.h > BASIS - 130 && bd < bel.R && !S.tipBasis) { S.tipBasis = 1; meld("Je zit bijna aan de wolkenbasis. Hoger gaat niet.", 5); }
     else $("bericht").hidden = true;
@@ -1119,22 +1181,23 @@ function einde(soort) {
   const t = P.t - (P.tLos || 0), rij = [["Toestel", `${P.T.naam} (${P.T.let})`], ["Los op", `${Math.round((P.losFt || 0) / 10) * 10} ft`], ["Vluchtduur na ontkoppelen", `${Math.floor(t / 60)} min ${Math.round(t % 60)} s`], ["Gevlogen afstand", `${komma(P.afst / 1000, 1)} km`]];
   if (soort === "thuis") rij.push(["Plek op de baan", `${Math.round(Math.abs(s))} m van het midden`]);
   if (S.spel === "punten") {
-    const st = eindstand(soort), som = st.reduce((a, r) => a + r[1], 0), nieuw = bewaarRecord(P.T.naam, som); rij.splice(0, rij.length, ...st.map(([a, b]) => [a, b > 0 ? "+" + b : String(b).replace("-", "−")]), ["Totaal", `<span class="totaal">${som}</span>`]);
-    rij.push([nieuw ? `Nieuw record met de ${P.T.naam}!` : `Record met de ${P.T.naam}`, records[P.T.naam] || 0]);
+    const st = eindstand(soort), som = st.reduce((a, r) => a + r[1], 0), nieuw = bewaarRecord(recordNaam(P.T.naam), som); rij.splice(0, rij.length, ...st.map(([a, b]) => [a, b > 0 ? "+" + b : String(b).replace("-", "−")]), ["Totaal", `<span class="totaal">${som}</span>`]);
+    rij.push([nieuw ? `Nieuw record met de ${P.T.naam}!` : `Record met de ${P.T.naam}`, records[recordNaam(P.T.naam)] || 0]);
   }
   $("eLijst").innerHTML = rij.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join(""); $("einde").hidden = false; $("bericht").hidden = true; $("eOpnieuw").focus();
 }
 function naarMenu() { S.fase = "menu"; toonMenu(); S.pauze = false; zetKlaar(); $("menu").hidden = false; $("hud").hidden = $("einde").hidden = true; cam.dx = cam.dy = 0; document.body.classList.remove("cockpit"); }
 function starten() {
   geluidAan(); wakker(); zetKlaar(); maakMeters(P.T); S.fase = "sleep"; S.pauze = false; S.uitgerold = 0; $("menu").hidden = $("einde").hidden = true; $("hud").hidden = false; cam.psi = P.psi; cam.th = 0; cam.dx = cam.dy = 0;
-  document.body.classList.toggle("cockpit", cam.cockpit); berichtTot = 0; document.activeElement?.blur();
+  document.body.classList.toggle("expert", S.niveau === 3); document.body.classList.toggle("cockpit", cam.cockpit); berichtTot = 0; document.activeElement?.blur();
 }
-const KEUZES = { ft: ["sleepFt", [1400, 1700, 2000]], baan: ["baan", [27, 9]], spel: ["spel", ["punten", "vrij"]], th: ["thermiek", [true, false]] };
-function bewaar() { try { localStorage.setItem("zweef-keuze", JSON.stringify({ type: S.type, sleepFt: S.sleepFt, baan: S.baan, spel: S.spel, thermiek: S.thermiek })); } catch { } }
+const KEUZES = { ft: ["sleepFt", [1400, 1700, 2000]], baan: ["baan", [27, 9]], spel: ["spel", ["punten", "vrij"]], th: ["thermiek", [true, false]], niv: ["niveau", [1, 2, 3]] };
+function bewaar() { try { localStorage.setItem("zweef-keuze", JSON.stringify({ type: S.type, sleepFt: S.sleepFt, baan: S.baan, spel: S.spel, thermiek: S.thermiek, niveau: S.niveau })); } catch { } }
 function toonMenu() {
-  $("types").innerHTML = TOESTELLEN.map((t, i) => `<button class="type" id="type${i}" aria-pressed="${i === S.type}"><b>${t.naam}</b><span class="cijfer">1:${Math.round(t.glij)}</span><small>${t.let}, ${t.zit === 2 ? "tweezitter" : "eenzitter"}, ${t.span} m</small><small>${S.spel === "punten" && records[t.naam] ? `record ${records[t.naam]}` : "glijgetal"}</small></button>`).join("");
+  $("types").innerHTML = TOESTELLEN.map((t, i) => `<button class="type" id="type${i}" aria-pressed="${i === S.type}"><b>${t.naam}</b><span class="cijfer">1:${Math.round(t.glij)}</span><small>${t.let}, ${t.zit === 2 ? "tweezitter" : "eenzitter"}, ${t.span} m</small><small>${S.spel === "punten" && records[recordNaam(t.naam)] ? `record ${records[recordNaam(t.naam)]}` : "glijgetal"}</small></button>`).join("");
   $("hoogtes").innerHTML = [1400, 1700, 2000].map(f => `<button id="ft-${f}">${f} ft<small>${Math.round(f * FT)} m</small></button>`).join("");
   for (const k in KEUZES) for (const w of KEUZES[k][1]) $(`${k}-${w}`).setAttribute("aria-pressed", S[KEUZES[k][0]] === w);
+  $("nivuitleg").textContent = ["Gele poorten wijzen je de weg door het landingscircuit. De remkleppen gaan vanzelf.", "Zonder poorten. De remkleppen gaan vanzelf.", RAAK ? "Zonder poorten. Je bedient de remkleppen zelf met de schuif." : "Zonder poorten. Je bedient de remkleppen zelf: E is verder open, Q is verder dicht."][S.niveau - 1];
   $("uitleg").textContent = S.spel === "punten" ? "Rond binnen 20 minuten zoveel mogelijk oranje bakens. Verder weg levert meer op. Pak thermiek onder de wolken om hoogte te winnen en land dicht bij de witte T." : "Vlieg rustig rond en land wanneer je wilt.";
 }
 function maakMenu() {
@@ -1179,7 +1242,10 @@ let sleep = null; doek.onpointerdown = e => { sleep = [e.clientX, e.clientY]; do
 doek.onpointermove = e => { if (!sleep) return; const k = cam.cockpit ? -.004 : .005; cam.dx += (e.clientX - sleep[0]) * k; cam.dy = klem(cam.dy + (e.clientY - sleep[1]) * Math.abs(k) * (cam.cockpit ? -1 : 1), -1.2, 1.3); if (cam.cockpit) cam.dx = klem(cam.dx, -2.4, 2.4); sleep = [e.clientX, e.clientY]; };
 doek.addEventListener("wheel", e => { cam.zoom = klem(cam.zoom * (1 + e.deltaY * .001), .5, 4); }, { passive: true });
 const stk = { x: 0, y: 0 }; { const s = $("stick"); let aan = false; const zet = e => { const r = s.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width * .35), y = (e.clientY - r.top - r.height / 2) / (r.width * .35); const l = Math.max(1, Math.hypot(x, y)); stk.x = x / l; stk.y = y / l; toon(); }, toon = () => { s.style.setProperty("--x", stk.x * s.offsetWidth * .35 + "px"); s.style.setProperty("--y", stk.y * s.offsetWidth * .35 + "px"); }; s.onpointerdown = e => { aan = true; s.setPointerCapture(e.pointerId); zet(e); }; s.onpointermove = e => { if (aan) zet(e); }; s.onpointerup = s.onpointercancel = () => { aan = false; stk.x = stk.y = 0; toon(); }; }
+// Schuif voor de remkleppen (expert): omlaag trekken is open. Op de pc ook met E (open) en Q (dicht).
+{ const s = $("schuif"); let aan = false; const zet = e => { const r = $("baan-schuif").getBoundingClientRect(); if (S.fase !== "sleep") S.klep = klem((e.clientY - r.top) / r.height, 0, 1); }; s.onpointerdown = e => { aan = true; s.setPointerCapture(e.pointerId); zet(e); }; s.onpointermove = e => { if (aan) zet(e); }; s.onpointerup = s.onpointercancel = () => { aan = false; if (S.klep < .06) S.klep = 0; }; }
 function leesInvoer(dt) {
+  if (S.niveau === 3 && !S.pauze) { if (S.fase === "vrij" || S.fase === "rol") S.klep = klem(S.klep + ((toets.has("KeyE") ? 1 : 0) - (toets.has("KeyQ") ? 1 : 0)) * dt * .9, 0, 1); $("schuif").style.setProperty("--k", S.klep.toFixed(3)); }
   const t = (a, b) => (toets.has(a) || toets.has(b) ? 1 : 0), dood = v => Math.abs(v) < .1 ? 0 : Math.sign(v) * ((Math.abs(v) - .1) / .9) ** 1.4;
   const r = t("ArrowRight", "KeyD") - t("ArrowLeft", "KeyA") || dood(stk.x), p = t("ArrowDown", "KeyS") - t("ArrowUp", "KeyW") || dood(stk.y);
   const n = (v, d) => { v = meng(v, d, Math.min(1, dt * 7)); return Math.abs(v) < .03 && !d ? 0 : v; }; invoer.r = n(invoer.r, r); invoer.p = n(invoer.p, p);
